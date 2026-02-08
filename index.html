@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: pink;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .explode {
+      transform: scale(2) rotate(20deg);
+      opacity: 0;
+    }
+
+    h1 {
+      color: #e60073;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      margin: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    .love-area {
+      position: absolute;
+      text-align: center;
+      display: none;
+      animation: popIn 1s ease forwards;
+    }
+
+    .love-area h2 {
+      font-size: 60px;
+      color: #ff1a75;
+      margin-bottom: 20px;
+    }
+
+    .love-area img {
+      width: 300px;
+      max-width: 80vw;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="box">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div class="love-area" id="love">
+    <h2>I LOVE YOU ❤️</h2>
+    <!-- 👇 CHANGE THE IMAGE SRC BELOW -->
+    <img src="bu.png" >
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const box = document.getElementById("box");
+    const love = document.getElementById("love");
+
+    const messages = [
+      "aww this might be a mistake 😢",
+      "are you sure? 🥺",
+      "think again 💔",
+      "my heart 😭",
+      "this hurts 😞",
+      "last chance 💘"
+    ];
+
+    noButton.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+
+      noButton.textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+    });
+
+    yesButton.addEventListener("click", () => {
+      box.classList.add("explode");
+
+      setTimeout(() => {
+        box.style.display = "none";
+        love.style.display = "block";
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
